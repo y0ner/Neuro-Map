@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Mental Estilo Cómic</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Canvas for D3 -->
+    <div id="mindmap-container">
+      <svg id="mindmap-svg"></svg>
+    </div>
+
+    <!-- UI Overlay -->
+    <header class="top-bar">
+      <h1><i class="fa-solid fa-brain"></i> NeuroMap</h1>
+      <div class="controls">
+        <button id="btn-recenter" title="Centrar Mapa"><i class="fa-solid fa-crosshairs"></i></button>
+        <button id="btn-edit" title="Editar Contenido"><i class="fa-solid fa-pen"></i> Editar</button>
+      </div>
+    </header>
+
+    <!-- Editor Modal -->
+    <div id="editor-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Editar Mapa (Markdown)</h2>
+          <button id="btn-close-editor"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="editor-body">
+          <p class="hint">Usa el símbolo # para el tema principal y listas con guiones (-) para crear las
+            ramas del mapa mental respectivo a su jerarquía usando espacios.</p>
+          <textarea id="markdown-input" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
