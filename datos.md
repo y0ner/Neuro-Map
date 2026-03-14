@@ -43,7 +43,7 @@
     ![BSC](img/bsc_real.png) **Visión Integral:** Evalúa la empresa desde 4 ejes (Financiero, Clientes, Procesos, Aprendizaje). *Ejemplo:* *Apple* lo usa para medir no solo ganancias, sino cuántas patentes nuevas ha registrado, garantizando su futuro.
     
   - EIS (Acceso Ejecutivo)
-    **Tableros directivos:** Indicadores rápidos mediante semáforos. *Ejemplo:* El CEO de *Ford* abriendo su tablet y viendo un mapa global verde (sano) y puntos rojos (fábricas detenidas) requiriendo atención crítica en segundos.
+    ![EIS](img/ford_eis_real.png) **Tableros directivos:** Indicadores rápidos mediante semáforos. *Ejemplo:* El CEO de *Ford* abriendo su tablet y viendo un mapa global verde (sano) y puntos rojos (fábricas detenidas) requiriendo atención crítica en segundos.
 
 - Bodega de Datos
   ![Bodega Data Warehouse](img/almacen_real.png) **El Corazón Tecnológico:** Repositorio centralizado que integra múltiples fuentes heterogéneas en formato histórico. *Ejemplo*: *Airbnb* almacena terabytes diarios de la navegación de sus usuarios (Data Warehouse) para ofrecer "Smart Pricing" a los anfitriones y sugerirles tarifas atractivas automáticamente.
@@ -52,15 +52,15 @@
   ![Proceso Data](img/proceso_real.png) **Fábrica de Ideas:** Extracción, Transformación, Carga, y Explotación.
   
   - Minería de Datos (Data Mining)
-    **Descubrir lo oculto.** *Ejemplo clásico:* Analistas de *Target* usaron big data para notar que mujeres compran ciertas vitaminas y lociones juntas, y les enviaron catálogos para bebés meses antes del parto, adelantándose a competidores.
+    ![Minería de Datos](img/target_mining_real.png) **Descubrir lo oculto.** *Ejemplo clásico:* Analistas de *Target* usaron big data para notar que mujeres compran ciertas vitaminas y lociones juntas, y les enviaron catálogos para bebés meses antes del parto, adelantándose a competidores.
     
   - Visualización (Dashboards)
-    **La cara visible:** Usar gráficas claras y efectivas para que sea comprensible. *Ejemplo:* En Fórmula 1, ingenieros de *Red Bull* procesan datos de 300 sensores por auto para mostrar en un monitor simple a qué velocidad el desgaste de llanta arruinará el neumático y mandar llamar a pits.
+    ![Dashboards](img/redbull_dash_real.png) **La cara visible:** Usar gráficas claras y efectivas para que sea comprensible. *Ejemplo:* En Fórmula 1, ingenieros de *Red Bull* procesan datos de 300 sensores por auto para mostrar en un monitor simple a qué velocidad el desgaste de llanta arruinará el neumático y mandar llamar a pits.
 
 - Mercado Actual
   ![Mercado Actual](img/mercado_real.png) **El Ecosistema Comercial:** Un entorno saturado de soluciones.
   - La clave de Agilidad Comercial
-    **Las grandes corporaciones ya no tienen el monopolio.** Antes armar un BI requería meses de ingenieros de SAP. Hoy, un pequeño restaurante usa sistemas en nube ("Software as a Service") cruzando ventas de UberEats con sus pedidos a proveedores locales.
+    ![Agilidad](img/restaurant_agil_real.png) **Las grandes corporaciones ya no tienen el monopolio.** Antes armar un BI requería meses de ingenieros de SAP. Hoy, un pequeño restaurante usa sistemas en nube ("Software as a Service") cruzando ventas de UberEats con sus pedidos a proveedores locales.
 
 - Conclusión
   ![Conclusión BI](img/conclusion_real.png) **El Futuro:** La Inteligencia de Negocios dejó de ser un simple software de reportes; es una necesidad de supervivencia fundamental para garantizar rentabilidad en entornos altamente inestables y competitivos.
