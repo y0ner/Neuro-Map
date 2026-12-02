@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Sol calentando el agua en evaporación</title>
+  <rect width="320" height="200" rx="18" fill="#FFFFFF"/>
+  <g stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="72" cy="62" r="24" fill="#FCEAB5"/>
+    <line x1="72" y1="28" x2="72" y2="20"/>
+    <line x1="96" y1="38" x2="104" y2="30"/>
+    <line x1="106" y1="62" x2="114" y2="62"/>
+    <line x1="96" y1="86" x2="104" y2="94"/>
+    <line x1="72" y1="96" x2="72" y2="104"/>
+    <line x1="48" y1="86" x2="40" y2="94"/>
+    <line x1="38" y1="62" x2="30" y2="62"/>
+    <line x1="48" y1="38" x2="40" y2="30"/>
+    <path d="M25 146q27-14 54 0t54 0 54 0 54 0 54 0v28a14 14 0 0 1-14 14H39a14 14 0 0 1-14-14z" fill="#B5DAFC"/>
+    <path d="M150 124c-10-14 10-24 0-38s10-24 0-38" fill="none"/>
+    <polyline points="141,58 150,46 159,58" fill="none"/>
+    <path d="M202 124c-10-14 10-24 0-38s10-24 0-38" fill="none"/>
+    <polyline points="193,58 202,46 211,58" fill="none"/>
+    <path d="M254 124c-10-14 10-24 0-38s10-24 0-38" fill="none"/>
+    <polyline points="245,58 254,46 263,58" fill="none"/>
+  </g>
+</svg>
