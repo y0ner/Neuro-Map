@@ -7,6 +7,7 @@ Neuro-Map conserva una estética de **cómic sobre papel**: tipografía manuscri
 | Token | Claro | Oscuro | Uso |
 | :--- | :--- | :--- | :--- |
 | `--paper` | `#F6F6F9` | `#16171C` | Fondo del lienzo, barra superior y pie del editor |
+| `--paper-translucent` | `rgba(246, 246, 249, 0.9)` | `rgba(22, 23, 28, 0.9)` | Fondo de la capa al arrastrar archivos |
 | `--surface` | `#FFFFFF` | `#22242B` | Tarjetas de cuerpo, botones, editor e indicador `+`/`−` |
 | `--ink` | `#111111` | `#ECEAF2` | Texto principal e iconos (`currentColor`) |
 | `--ink-muted` | `#555555` | `#A9ABB6` | Texto de ayuda y metadatos |
@@ -33,7 +34,10 @@ Neuro-Map conserva una estética de **cómic sobre papel**: tipografía manuscri
 
 ## 3. Componentes
 
-- **Barra superior (`.top-bar`):** fila única desde `320 px` de ancho, fondo `--paper` y borde inferior `--line` de `3 px`. Izquierda con logotipo SVG en línea y título `Neuro-Map`; derecha con `#controls` (`Ajustar`, `Tema`, `Editar`). Debajo de `560 px`, los botones ocultan visualmente el texto (manteniéndolo accesible para lectores de pantalla) y garantizan al menos `44 × 44 px`.
+- **Barra superior (`.top-bar`):** fila única desde `320 px` de ancho, fondo `--paper` y borde inferior `--line` de `3 px`. Izquierda con logotipo SVG en línea y título `Neuro-Map`; derecha con `#controls` (`Archivo`, `Ajustar`, `Tema`, `Editar`). Debajo de `560 px`, los botones ocultan visualmente el texto (manteniéndolo accesible para lectores de pantalla) y garantizan al menos `44 × 44 px`. Debajo de `380 px`, oculta visualmente el texto `Neuro-Map` (conservándolo para lectores de pantalla) y deja el logotipo para mantener los cuatro botones en una fila a `320 px`.
+- **Botón y menú "Archivo" (`.menu-archivo`):** botón `#btn-archivo` con icono de carpeta, `aria-haspopup="menu"`, `aria-expanded` y `aria-controls`. Abre un panel anclado bajo el botón (alineado al borde derecho en pantallas menores de `560 px` para no desbordar a `320 px`), con fondo `--surface`, borde `--line` de `3 px` y sombra `--shadow-card`. Contiene el rótulo no interactivo `Ejemplos`, las tres entradas de `EJEMPLOS`, separador, `Abrir archivo…`, `Descargar Markdown`, separador, `Exportar PNG` y `Exportar SVG`, cada ítem como `<button role="menuitem">` con icono SVG en línea (`stroke="currentColor"`). Se navega con flechas arriba/abajo (foco inicial al primer ítem) y se cierra con `Esc` (devolviendo el foco al botón), clic fuera o al elegir un ítem.
+- **Capa de arrastrar y soltar (`.drop-overlay`):** capa a pantalla completa con fondo `--paper-translucent`, borde discontinuo `4 px` en `--line` y texto `"Suelta tu archivo .md para abrirlo"`. Se muestra únicamente cuando `dataTransfer.types` incluye `Files` y desaparece al soltar, salir de la ventana o pulsar `Esc`.
+- **Avisos (`.aviso-estado`):** región `role="status"` con `aria-live="polite"` centrada en la parte inferior encima del lienzo, con estilo de cómic (`--surface`, borde `--line` de `3 px`, sombra `--shadow-card`), visible durante `4 s` para mensajes de apertura, validación de archivos y resultados de exportación.
 - **Botones (`.btn`, `.btn-cerrar`):** fondo `--surface`, texto `--ink`, borde `3 px solid var(--line)`, sombra `--shadow-sm` (`2px 2px 0 var(--shadow)`), iconos SVG en línea con `stroke="currentColor"`. Estados `:hover`, `:active` y `:focus-visible`.
 - **Nodo raíz (`.root-card`):** fondo `--root`, texto `--on-pastel`, borde `4 px solid var(--pastel-line)`, radio `24 px`, sombra `--shadow-root` (`6px 6px 0 var(--shadow)`), ancho máximo `240 px` con salto de línea automático.
 - **Cápsula de rama (`.comic-header`):** asigna color cíclico con `.rama-1` a `.rama-5`, texto `--on-pastel`, borde `3 px solid var(--pastel-line)`, radio `20 px`, `white-space: normal` acotado a `--card-width` (`250 px`). Si es desplegable, usa `<button>` con `aria-label="Desplegar"` o `"Plegar"` y muestra `.expand-indicator` (`+` o `−`) con clases CSS.
@@ -53,3 +57,9 @@ Neuro-Map conserva una estética de **cómic sobre papel**: tipografía manuscri
 
 - Con `@media (prefers-reduced-motion: reduce)`, las transiciones y animaciones CSS se fijan en `0ms` y las transiciones de D3 (despliegue/plegado de ramas y `ajustarVista`) usan duración `0`.
 - El primer renderizado llama a `ajustarVista({ animar: false })` para centrar el mapa con `32 px` de margen (escala entre `0.2` y `1`); el botón **Ajustar** anima en `600 ms` salvo que el usuario prefiera movimiento reducido.
+
+## 6. Reglas de exportación
+
+1. **Qué se exporta:** el mapa visible en su estado actual (ramas desplegadas o plegadas), completo aunque exceda el área de pantalla, tomando `getBBox()` de `.mapa-grupo` más `32 px` de margen por lado.
+2. **Fondo y tema:** el SVG exportado incluye un `<rect>` de fondo con el color resuelto de `--paper`, incrusta `assets/css/app.css` con las fuentes `Patrick Hand` convertidas a `data:font/woff2;base64,...`, convierte las imágenes de tarjetas que no sean `data:` a data URL (omitiendo las que fallen con aviso al usuario) y añade una regla `svg { ... }` al final con todos los tokens activos de `document.documentElement` para conservar el tema claro u oscuro sin depender de `data-theme`.
+3. **Escala del PNG:** se exporta a escala `2` por defecto y se reduce proporcionalmente mediante `calcularEscalaPng` cuando el mapa supera `8192 px` de ancho o alto, deshabilitando los botones de exportación mientras dura el proceso.
