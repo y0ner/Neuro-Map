@@ -221,9 +221,7 @@ function iniciar() {
       const texto = await archivo.text();
       modificado = false;
       aplicarContenido(texto);
-      if (!esInicial) {
-        almacen.guardar({ texto, modificado: false });
-      }
+      almacen.guardar({ texto, modificado: false });
       mostrarAviso(`Archivo abierto: ${archivo.name}`);
     } catch (error) {
       console.error('Error al leer el archivo:', error);
