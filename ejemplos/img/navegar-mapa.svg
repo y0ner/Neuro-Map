@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Mapa mental con cápsulas conectadas</title>
+  <rect width="320" height="200" rx="18" fill="#FFFFFF"/>
+  <g stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 100C92 100 92 54 68 54" fill="none"/>
+    <path d="M118 100C92 100 92 146 68 146" fill="none"/>
+    <path d="M202 100C228 100 228 54 252 54" fill="none"/>
+    <path d="M202 100C228 100 228 146 252 146" fill="none"/>
+    <rect x="20" y="36" width="56" height="36" rx="18" fill="#C2B5FC"/>
+    <rect x="20" y="128" width="56" height="36" rx="18" fill="#B5FCC2"/>
+    <rect x="244" y="36" width="56" height="36" rx="18" fill="#B5DAFC"/>
+    <rect x="244" y="128" width="56" height="36" rx="18" fill="#FCB5B5"/>
+    <rect x="114" y="72" width="92" height="56" rx="22" fill="#FCEAB5"/>
+    <line x1="138" y1="100" x2="182" y2="100" stroke-width="8"/>
+    <line x1="218" y1="158" x2="236" y2="176" stroke-width="8"/>
+    <circle cx="202" cy="142" r="21" fill="#FFFFFF"/>
+    <circle cx="202" cy="142" r="9" fill="#B5DAFC"/>
+  </g>
+</svg>

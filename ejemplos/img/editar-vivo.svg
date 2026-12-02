@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Lápiz editando tarjetas en vivo</title>
+  <rect width="320" height="200" rx="18" fill="#FFFFFF"/>
+  <g stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="64" width="128" height="104" rx="14" fill="#FFFFFF"/>
+    <rect x="52" y="42" width="92" height="36" rx="18" fill="#B5DAFC"/>
+    <line x1="56" y1="104" x2="140" y2="104"/>
+    <line x1="56" y1="126" x2="124" y2="126"/>
+    <line x1="56" y1="148" x2="102" y2="148"/>
+    <g transform="rotate(-38 228 104)">
+      <rect x="268" y="86" width="24" height="36" rx="8" fill="#FCB5B5"/>
+      <rect x="252" y="86" width="18" height="36" fill="#C2B5FC"/>
+      <rect x="176" y="86" width="76" height="36" fill="#FCEAB5"/>
+      <polygon points="176,86 140,104 176,122" fill="#FFFFFF"/>
+      <line x1="144" y1="104" x2="144" y2="104" stroke-width="8"/>
+    </g>
+    <line x1="168" y1="170" x2="196" y2="170"/>
+  </g>
+</svg>
