@@ -302,14 +302,13 @@ export function crearMapa(svgElemento) {
 
       nodosActualizados.select('foreignObject.node-foreign').classed('is-entering', false);
 
-      const nodosSalientes = seleccionNodos
-        .exit()
+      const nodosSalientes = seleccionNodos.exit();
+      nodosSalientes.select('foreignObject.node-foreign').classed('is-entering', true);
+      nodosSalientes
         .transition()
         .duration(duracion)
         .attr('transform', `translate(${origen.y},${origen.x})`)
         .remove();
-
-      nodosSalientes.select('foreignObject.node-foreign').classed('is-entering', true);
     }
 
     const seleccionEnlaces = grupo.selectAll('path.link').data(enlaces, (d) => d.id);
