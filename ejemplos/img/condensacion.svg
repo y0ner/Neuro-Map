@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Vapor formando una nube por condensación</title>
+  <rect width="320" height="200" rx="18" fill="#FFFFFF"/>
+  <g stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 178c-10-12 10-22 0-34" fill="none"/>
+    <polyline points="101,154 110,142 119,154" fill="none"/>
+    <path d="M210 178c10-12-10-22 0-34" fill="none"/>
+    <polyline points="201,154 210,142 219,154" fill="none"/>
+    <path d="M84 126h152a30 30 0 0 0 6-59 42 42 0 0 0-78-16 36 36 0 0 0-64 20 32 32 0 0 0-16 55z" fill="#FFFFFF"/>
+    <path d="M130 82c8 10 8 18 0 18s-8-8 0-18z" fill="#B5DAFC"/>
+    <path d="M162 68c8 10 8 18 0 18s-8-8 0-18z" fill="#B5DAFC"/>
+    <path d="M194 84c8 10 8 18 0 18s-8-8 0-18z" fill="#B5DAFC"/>
+  </g>
+</svg>

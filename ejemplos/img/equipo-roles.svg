@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Piezas de rompecabezas conectadas por roles</title>
+  <rect width="320" height="200" rx="18" fill="#FFFFFF"/>
+  <g stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M96 54a12 12 0 0 1 12-12h52v18a10 10 0 0 1 0 20v20h-22a10 10 0 0 0-20 0H96z" fill="#C2B5FC"/>
+    <path d="M160 42h52a12 12 0 0 1 12 12v46h-22a10 10 0 0 1-20 0h-22V80a10 10 0 0 0 0-20z" fill="#B5DAFC"/>
+    <path d="M160 100h22a10 10 0 0 0 20 0h22v46a12 12 0 0 1-12 12h-52v-20a10 10 0 0 1 0-20z" fill="#B5FCC2"/>
+    <path d="M96 100h22a10 10 0 0 1 20 0h22v18a10 10 0 0 0 0 20v20h-52a12 12 0 0 1-12-12z" fill="#FCEAB5"/>
+  </g>
+</svg>

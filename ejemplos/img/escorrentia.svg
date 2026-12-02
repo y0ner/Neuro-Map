@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Río superficial e infiltración subterránea</title>
+  <rect width="320" height="200" rx="18" fill="#FFFFFF"/>
+  <g stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 124h272v46a14 14 0 0 1-14 14H38a14 14 0 0 1-14-14z" fill="#FCEAB5"/>
+    <rect x="86" y="146" width="168" height="26" rx="13" fill="#B5DAFC"/>
+    <path d="M24 124V66q42-34 86-6t82 26q50-6 104 16v22z" fill="#B5FCC2"/>
+    <path d="M58 54c28 10 34 32 68 42 26 8 44 16 68 20l-6 14c-30-6-52-16-74-24-30-10-42-28-64-42z" fill="#B5DAFC"/>
+    <ellipse cx="226" cy="122" rx="44" ry="11" fill="#B5DAFC"/>
+    <line x1="136" y1="118" x2="136" y2="144"/>
+    <polyline points="128,136 136,144 144,136" fill="none"/>
+    <line x1="196" y1="118" x2="196" y2="144"/>
+    <polyline points="188,136 196,144 204,136" fill="none"/>
+  </g>
+</svg>
