@@ -4,47 +4,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mapa Mental Estilo Cómic</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>Neuro-Map</title>
+  <meta name="description" content="Convierte un Markdown con títulos y listas en un mapa mental interactivo, en el navegador.">
+  <meta name="theme-color" content="#F6F6F9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16171C" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Neuro-Map">
+  <meta property="og:description" content="Convierte un Markdown con títulos y listas en un mapa mental interactivo, en el navegador.">
+  <meta property="og:url" content="https://neuro-map-app.vercel.app/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <script>
+    (function () {
+      var modo = 'sistema';
+      try {
+        var guardado = localStorage.getItem('neuromap:tema');
+        if (guardado === 'claro' || guardado === 'oscuro' || guardado === 'sistema') {
+          modo = guardado;
+        }
+      } catch (error) {
+        console.warn('No se pudo leer la preferencia de tema:', error);
+      }
+      var prefiereOscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var tema = modo === 'sistema' ? (prefiereOscuro ? 'oscuro' : 'claro') : modo;
+      document.documentElement.dataset.theme = tema;
+      document.documentElement.dataset.temaModo = modo;
+      if (modo !== 'sistema') {
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < metas.length; i++) {
+          var esOscuro = metas[i].getAttribute('content') === '#16171C';
+          metas[i].setAttribute('media', (modo === 'oscuro') === esOscuro ? 'all' : 'not all');
+        }
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/app.css">
   <script src="assets/vendor/d3/d3.min.js"></script>
 </head>
 
 <body>
   <div class="app-container">
-    <!-- Canvas for D3 -->
-    <div id="mindmap-container">
-      <svg id="mindmap-svg"></svg>
-    </div>
-
-    <!-- UI Overlay -->
     <header class="top-bar">
-      <h1><i class="fa-solid fa-brain"></i> NeuroMap</h1>
-      <div class="controls">
-        <button id="btn-recenter" title="Centrar Mapa"><i class="fa-solid fa-crosshairs"></i></button>
-        <button id="btn-edit" title="Editar Contenido"><i class="fa-solid fa-pen"></i> Editar</button>
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 16 L20 6 M13 16 L20 16 M13 16 L20 26"></path>
+          <rect x="2" y="10" width="11" height="12" rx="3.5"></rect>
+          <rect x="20" y="3" width="10" height="6" rx="3"></rect>
+          <rect x="20" y="13" width="10" height="6" rx="3"></rect>
+          <rect x="20" y="23" width="10" height="6" rx="3"></rect>
+        </svg>
+        <h1>Neuro-Map</h1>
+      </div>
+
+      <div class="controls" id="controls">
+        <button type="button" class="btn" id="btn-ajustar" aria-label="Ajustar mapa a la pantalla" title="Ajustar mapa a la pantalla">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9V4h5"></path>
+            <path d="M20 9V4h-5"></path>
+            <path d="M4 15v5h5"></path>
+            <path d="M20 15v5h-5"></path>
+            <circle cx="12" cy="12" r="2.5"></circle>
+          </svg>
+          <span class="btn-label">Ajustar</span>
+        </button>
+
+        <button type="button" class="btn" id="btn-tema" aria-label="Tema: Sistema" title="Cambiar tema (Sistema, Claro, Oscuro)">
+          <span class="btn-icon-slot" id="tema-icono" aria-hidden="true">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+              <path d="M8 20h8"></path>
+              <path d="M12 16v4"></path>
+            </svg>
+          </span>
+          <span class="btn-label" id="tema-etiqueta">Sistema</span>
+        </button>
+
+        <button type="button" class="btn" id="btn-editar" aria-label="Editar Markdown" title="Editar Markdown">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          <span class="btn-label">Editar</span>
+        </button>
       </div>
     </header>
 
-    <!-- Editor Modal -->
-    <div id="editor-modal" class="modal hidden">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2>Editar Mapa (Markdown)</h2>
-          <button id="btn-close-editor"><i class="fa-solid fa-xmark"></i></button>
+    <main id="mindmap-container" class="mindmap-container">
+      <svg id="mindmap-svg" role="img" aria-label="Mapa mental interactivo"></svg>
+    </main>
+
+    <dialog id="editor-dialog" class="editor-dialog" aria-labelledby="editor-titulo">
+      <div class="dialog-contenedor">
+        <header class="dialog-header">
+          <h2 id="editor-titulo">Editar Markdown</h2>
+          <button type="button" id="btn-cerrar-editor" class="btn-cerrar" aria-label="Cerrar editor">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </header>
+        <div class="dialog-cuerpo">
+          <p class="dialog-ayuda">
+            Usa <code>#</code> para el tema principal, <code>-</code> con 2 espacios por nivel para las ramas y líneas debajo para el contenido (<code>**negrita**</code>, <code>*cursiva*</code> e imágenes <code>![alt](ruta)</code>).
+          </p>
+          <textarea id="markdown-input" aria-label="Editor de contenido Markdown" spellcheck="false"></textarea>
         </div>
-        <div class="editor-body">
-          <p class="hint">Usa el símbolo # para el tema principal y listas con guiones (-) para crear las
-            ramas del mapa mental respectivo a su jerarquía usando espacios.</p>
-          <textarea id="markdown-input" spellcheck="false"></textarea>
-        </div>
+        <footer class="dialog-pie">
+          Neuro-Map · <a href="https://github.com/y0ner/Neuro-Map" target="_blank" rel="noopener noreferrer">Código fuente</a> · Licencia MIT
+        </footer>
       </div>
-    </div>
+    </dialog>
   </div>
-  <script src="script.js"></script>
+
+  <script type="module" src="assets/js/app.js"></script>
 </body>
 
 </html>
