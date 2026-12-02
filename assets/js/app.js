@@ -143,6 +143,8 @@ async function cargarEjemploInicial(mapa, markdownInput) {
     }
     const texto = await respuesta.text();
     markdownInput.value = texto;
+    markdownInput.setSelectionRange(0, 0);
+    markdownInput.scrollTop = 0;
     mapa.dibujar(parsearMarkdown(texto));
     mapa.ajustarVista({ animar: false });
   } catch (error) {
