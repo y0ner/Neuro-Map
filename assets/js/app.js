@@ -169,7 +169,39 @@ function iniciar() {
     markdownInput.setSelectionRange(0, 0);
     markdownInput.scrollTop = 0;
     mapa.dibujar(parsearMarkdown(texto));
+    ajustarTrasImagenes();
+  }
+
+  // Las ilustraciones agrandan las tarjetas al cargar: se vuelve a encuadrar
+  // cuando terminan (máximo 2 s), salvo que el usuario ya haya movido el mapa.
+  function ajustarTrasImagenes() {
     mapa.ajustarVista({ animar: false });
+    const pendientes = [...svgElemento.querySelectorAll('img')].filter((img) => !img.complete);
+    if (pendientes.length === 0) return;
+
+    let movido = false;
+    const marcarMovido = () => {
+      movido = true;
+    };
+    svgElemento.addEventListener('pointerdown', marcarMovido);
+    svgElemento.addEventListener('wheel', marcarMovido, { passive: true });
+
+    const cargas = pendientes.map(
+      (img) =>
+        new Promise((resolver) => {
+          img.addEventListener('load', resolver, { once: true });
+          img.addEventListener('error', resolver, { once: true });
+        }),
+    );
+    const limite = new Promise((resolver) => setTimeout(resolver, 2000));
+
+    Promise.race([Promise.all(cargas), limite]).then(() => {
+      svgElemento.removeEventListener('pointerdown', marcarMovido);
+      svgElemento.removeEventListener('wheel', marcarMovido);
+      if (!movido) {
+        requestAnimationFrame(() => mapa.ajustarVista({ animar: false }));
+      }
+    });
   }
 
   function confirmarReemplazo() {
