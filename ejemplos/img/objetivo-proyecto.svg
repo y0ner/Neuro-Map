@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Diana con flecha en el centro</title>
+  <rect width="320" height="200" rx="18" fill="#FFFFFF"/>
+  <g stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="136" cy="106" r="70" fill="#FFFFFF"/>
+    <circle cx="136" cy="106" r="46" fill="#FCB5B5"/>
+    <circle cx="136" cy="106" r="22" fill="#FCEAB5"/>
+    <polygon points="214,59 234,28 258,22 240,44" fill="#B5DAFC"/>
+    <polygon points="214,59 246,66 270,50 240,44" fill="#B5FCC2"/>
+    <line x1="138" y1="105" x2="246" y2="40" stroke-width="7"/>
+  </g>
+</svg>

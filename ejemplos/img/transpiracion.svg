@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Planta liberando vapor de agua</title>
+  <rect width="320" height="200" rx="18" fill="#FFFFFF"/>
+  <g stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 178a92 36 0 0 1 184 0z" fill="#FCEAB5"/>
+    <path d="M116 152c7 9 7 15 0 15s-7-6 0-15z" fill="#B5DAFC"/>
+    <path d="M204 152c7 9 7 15 0 15s-7-6 0-15z" fill="#B5DAFC"/>
+    <path d="M160 152V74" fill="none" stroke-width="8"/>
+    <path d="M158 118c-44-2-64-28-54-52 28-4 54 18 54 52z" fill="#B5FCC2"/>
+    <line x1="154" y1="112" x2="122" y2="86"/>
+    <path d="M162 102c44-2 64-28 54-52-28-4-54 18-54 52z" fill="#B5FCC2"/>
+    <line x1="166" y1="96" x2="198" y2="70"/>
+    <path d="M96 52c-8-10 8-18 0-28" fill="none"/>
+    <polyline points="88,32 96,22 104,32" fill="none"/>
+    <path d="M224 44c8-10-8-18 0-28" fill="none"/>
+    <polyline points="216,24 224,14 232,24" fill="none"/>
+  </g>
+</svg>

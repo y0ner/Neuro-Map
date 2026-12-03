@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Nube con gotas de lluvia</title>
+  <rect width="320" height="200" rx="18" fill="#FFFFFF"/>
+  <g stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 108h152a30 30 0 0 0 6-59 42 42 0 0 0-78-16 36 36 0 0 0-64 20 32 32 0 0 0-16 55z" fill="#B5DAFC"/>
+    <path d="M104 124c10 12 10 22 0 22s-10-10 0-22z" fill="#B5DAFC"/>
+    <path d="M142 134c10 12 10 22 0 22s-10-10 0-22z" fill="#C2B5FC"/>
+    <path d="M180 124c10 12 10 22 0 22s-10-10 0-22z" fill="#B5DAFC"/>
+    <path d="M218 134c10 12 10 22 0 22s-10-10 0-22z" fill="#C2B5FC"/>
+    <path d="M26 184q134-26 268 0z" fill="#B5FCC2"/>
+  </g>
+</svg>

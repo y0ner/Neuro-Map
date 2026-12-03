@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <title>Gota de agua sostenida por hojas</title>
+  <rect width="320" height="200" rx="18" fill="#FFFFFF"/>
+  <g stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="160" cy="96" r="68" fill="#FCEAB5"/>
+    <path d="M160 36c34 42 46 66 46 88a46 46 0 0 1-92 0c0-22 12-46 46-88z" fill="#B5DAFC"/>
+    <path d="M138 118a22 22 0 0 0 14 22" fill="none"/>
+    <path d="M154 170c-46 0-72-24-72-54 32 0 60 22 72 54z" fill="#B5FCC2"/>
+    <path d="M166 170c46 0 72-24 72-54-32 0-60 22-72 54z" fill="#B5FCC2"/>
+  </g>
+</svg>
